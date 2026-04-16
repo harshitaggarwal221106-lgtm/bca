@@ -1,0 +1,214 @@
+:root {
+    --bg-main: #0f172a;
+    --bg-card: rgba(15, 23, 42, 0.82);
+    --bg-soft: rgba(255, 255, 255, 0.08);
+    --text-main: #f8fafc;
+    --text-soft: #cbd5e1;
+    --accent: #f59e0b;
+    --accent-dark: #ea580c;
+    --border: rgba(255, 255, 255, 0.14);
+    --shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Poppins", sans-serif;
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at top left, rgba(245, 158, 11, 0.28), transparent 28%),
+        radial-gradient(circle at bottom right, rgba(59, 130, 246, 0.22), transparent 25%),
+        linear-gradient(135deg, #020617, #0f172a 55%, #1e293b);
+    color: var(--text-main);
+    overflow-x: hidden;
+}
+
+.page-bg {
+    position: fixed;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 32px 32px;
+    pointer-events: none;
+}
+
+.container {
+    width: min(1100px, 92%);
+    margin: 0 auto;
+    padding: 48px 0;
+}
+
+.hero-card,
+.results-section {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(18px);
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+}
+
+.hero-card {
+    padding: 38px;
+    margin-bottom: 28px;
+}
+
+.tag {
+    display: inline-block;
+    margin-bottom: 12px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: rgba(245, 158, 11, 0.14);
+    color: #fde68a;
+    font-size: 0.9rem;
+}
+
+h1 {
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    line-height: 1.1;
+    margin-bottom: 14px;
+}
+
+.subtitle,
+.hint,
+#statusMessage {
+    color: var(--text-soft);
+}
+
+.subtitle {
+    max-width: 720px;
+    line-height: 1.7;
+    margin-bottom: 26px;
+}
+
+.search-box {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+}
+
+.search-box input {
+    flex: 1;
+    min-width: 250px;
+    padding: 16px 18px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    background: var(--bg-soft);
+    color: var(--text-main);
+    font-size: 1rem;
+    outline: none;
+}
+
+.search-box input::placeholder {
+    color: #94a3b8;
+}
+
+.search-box input:focus {
+    border-color: rgba(245, 158, 11, 0.6);
+    box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.12);
+}
+
+.search-box button {
+    border: none;
+    border-radius: 16px;
+    padding: 16px 22px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search-box button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(234, 88, 12, 0.28);
+}
+
+.results-section {
+    padding: 30px;
+}
+
+.section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+}
+
+.section-title h2 {
+    font-size: 1.5rem;
+}
+
+.results-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+}
+
+.movie-card {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 20px;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.movie-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(245, 158, 11, 0.4);
+}
+
+.movie-card h3 {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+}
+
+.movie-card p {
+    color: var(--text-soft);
+    line-height: 1.6;
+    font-size: 0.95rem;
+}
+
+.badge {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 8px 12px;
+    border-radius: 999px;
+    background: rgba(59, 130, 246, 0.18);
+    color: #bfdbfe;
+    font-size: 0.85rem;
+}
+
+.empty-state {
+    grid-column: 1 / -1;
+    padding: 30px;
+    text-align: center;
+    color: var(--text-soft);
+    border: 1px dashed rgba(255, 255, 255, 0.16);
+    border-radius: 18px;
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 28px 0;
+    }
+
+    .hero-card,
+    .results-section {
+        padding: 22px;
+        border-radius: 20px;
+    }
+
+    .search-box button,
+    .search-box input {
+        width: 100%;
+    }
+}

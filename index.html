@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Recommendation System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="page-bg"></div>
+
+    <main class="container">
+        <section class="hero-card">
+            <p class="tag">Mini Project • Netlify Ready</p>
+            <h1>Movie Recommendation System</h1>
+            <p class="subtitle">
+                Search a movie and get similar recommendations using a simple content-based
+                filtering approach with genre similarity.
+            </p>
+
+            <div class="search-box">
+                <input
+                    type="text"
+                    id="movieInput"
+                    placeholder="Try Inception, Titanic, 3 Idiots..."
+                >
+                <button id="recommendBtn">Get Recommendations</button>
+            </div>
+
+            <p class="hint">
+                Sample titles: Inception, Interstellar, The Dark Knight, Titanic, 3 Idiots, PK
+            </p>
+        </section>
+
+        <section class="results-section">
+            <div class="section-title">
+                <h2>Recommended Movies</h2>
+                <p id="statusMessage">Search for a movie to see recommendations.</p>
+            </div>
+
+            <div id="results" class="results-grid"></div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
